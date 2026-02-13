@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' blob: data: https:; script-src 'self' 'unsafe-inline' 'unsafe-eval' https:; connect-src * blob: data:; worker-src 'self' blob:; img-src 'self' data: blob:;">
+  <title>Eye Tracking Control</title>
+  <link rel="stylesheet" href="control.css">
+</head>
+<body>
+  <div id="app">
+    <h2>Eye Tracker</h2>
+
+    <div id="video-container">
+      <!-- WebGazer video will be moved here -->
+    </div>
+
+    <div id="status-bar">
+      <span id="status-text">Initializing...</span>
+    </div>
+
+    <div id="controls">
+      <button id="btn-calibrate" disabled>Calibrate</button>
+      <button id="btn-start" disabled>Start Session</button>
+      <button id="btn-stop" disabled>Stop Session</button>
+      <button id="btn-heatmap" disabled>Generate Heatmap</button>
+    </div>
+
+    <div id="calibration-controls" style="display:none;">
+      <button id="btn-cancel-cal">Stop Calibration</button>
+      <button id="btn-restart-cal">Restart Calibration</button>
+    </div>
+
+    <div id="info-panel">
+      <div id="gaze-info">Gaze: --</div>
+      <div id="session-info">Points: 0</div>
+    </div>
+
+    <div id="heatmap-preview" style="display:none;">
+      <h3>Heatmap Preview</h3>
+      <img id="heatmap-img" />
+    </div>
+  </div>
+
+  <!-- WebGazer: proven webcam eye tracking using eye patch ridge regression -->
+  <script src="https://cdn.jsdelivr.net/npm/webgazer@2.1.0/dist/webgazer.min.js"></script>
+
+  <!-- simpleheat for heatmap generation -->
+  <script src="https://cdn.jsdelivr.net/npm/simpleheat@0.4.0/simpleheat.min.js"></script>
+  <script src="../shared/heatmap-generator.js"></script>
+
+  <script src="control.js"></script>
+</body>
+</html>

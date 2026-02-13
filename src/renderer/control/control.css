@@ -1,0 +1,174 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: #1a1a2e;
+  color: #e0e0e0;
+  padding: 12px;
+  user-select: none;
+}
+
+h2 {
+  text-align: center;
+  margin-bottom: 10px;
+  color: #00c8ff;
+  font-size: 16px;
+}
+
+#video-container {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16/9;
+  background: #000;
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+
+#video-container video {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+}
+
+#webcam {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scaleX(-1);
+}
+
+#landmark-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  transform: scaleX(-1);
+}
+
+#status-bar {
+  background: #16213e;
+  padding: 6px 10px;
+  border-radius: 4px;
+  margin-bottom: 10px;
+  font-size: 12px;
+  text-align: center;
+}
+
+#status-text {
+  color: #00c8ff;
+}
+
+#controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+button {
+  padding: 8px 12px;
+  border: none;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, opacity 0.2s;
+}
+
+button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+#btn-calibrate {
+  background: #e94560;
+  color: white;
+}
+#btn-calibrate:hover:not(:disabled) {
+  background: #ff6b81;
+}
+
+#btn-start {
+  background: #0f3460;
+  color: white;
+}
+#btn-start:hover:not(:disabled) {
+  background: #1a5276;
+}
+
+#btn-stop {
+  background: #e94560;
+  color: white;
+}
+#btn-stop:hover:not(:disabled) {
+  background: #ff6b81;
+}
+
+#btn-heatmap {
+  background: #533483;
+  color: white;
+}
+#btn-heatmap:hover:not(:disabled) {
+  background: #7c3aed;
+}
+
+#calibration-controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+#btn-cancel-cal {
+  background: #c0392b;
+  color: white;
+}
+#btn-cancel-cal:hover {
+  background: #e74c3c;
+}
+
+#btn-restart-cal {
+  background: #2980b9;
+  color: white;
+}
+#btn-restart-cal:hover {
+  background: #3498db;
+}
+
+#info-panel {
+  background: #16213e;
+  padding: 8px 10px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-family: monospace;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+}
+
+#info-panel div {
+  color: #8899aa;
+}
+
+#heatmap-preview {
+  margin-top: 10px;
+}
+
+#heatmap-preview h3 {
+  font-size: 13px;
+  margin-bottom: 6px;
+  color: #aaa;
+}
+
+#heatmap-img {
+  width: 100%;
+  border-radius: 6px;
+  border: 1px solid #333;
+}

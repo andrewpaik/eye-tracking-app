@@ -1,0 +1,16 @@
+{
+  "name": "eye-tracking-app",
+  "version": "1.0.0",
+  "description": "Eye tracking desktop app using MediaPipe Face Mesh",
+  "main": "src/main/main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "dependencies": {
+    "@mediapipe/tasks-vision": "^0.10.18",
+    "simpleheat": "^0.4.0"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0"
+  }
+}
